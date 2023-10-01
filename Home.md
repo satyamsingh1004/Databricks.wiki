@@ -1,6 +1,6 @@
 # Unity Catalog 
 ## Permission Model
-![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f817e182-2af6-4371-a840-ab35e54e5996)
+![271813287-f817e182-2af6-4371-a840-ab35e54e5996](https://github.com/satyamsingh1004/Databricks/assets/18613788/78074320-c399-44cf-9ed7-55dbffd19302)
 
 ## Delta Sharing
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/7a3f4f58-2188-4f6e-b959-48c830856322)
