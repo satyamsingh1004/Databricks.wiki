@@ -10,6 +10,20 @@
 * Cluster Policy to enforce VM, DBR, Scaling and other properties
 * Use tagging: Ex: Tag each job by engagement to determine cost by runs
 
+# Platform and Network Design
+* Data exfiltration protection
+  * Narrow down NSG rules to specific storage, sql, eventHub, Control plane
+  * Route traffic to Firewall via UDR for outgoing internet (Data exploration DB)
+  * [Data Exfiltration Protection with Azure Databricks](https://www.databricks.com/blog/2020/03/27/data-exfiltration-protection-with-azure-databricks.html)
+  * [Region specific resources](https://learn.microsoft.com/en-us/azure/databricks/resources/supported-regions)
+* Use [IP Access List](https://learn.microsoft.com/en-us/azure/databricks/security/network/ip-access-list) to control ADB webapp access from know IP Ranges
+* Use [Private Link](https://learn.microsoft.com/en-us/azure/databricks/administration-guide/cloud-configurations/azure/private-link) to keep it complete private connection between User→CP→DP→Resources
+* Disaster Recovery:
+  * Current: DR workspace designed with clusters defined.
+  * Update CI/CD to sync up notebooks, jobs,spn to secondary region as part of regular release (Control Plane DR)
+  * ARM for workspace deployment, use Terraform for configuring inside DB(Clusters, jobs, Users)
+  * [Reference Docs](https://learn.microsoft.com/en-us/azure/databricks/administration-guide/disaster-recovery), 3-Part Blog series ([Blog 1](https://www.databricks.com/blog/2022/04/25/disaster-recovery-overview-strategies-and-assessment.html), [Blog 2](https://www.databricks.com/blog/2022/07/18/disaster-recovery-automation-and-tooling-for-a-databricks-workspace.html), [Blog 3](https://www.databricks.com/blog/2023/03/03/implementing-disaster-recovery-databricks-workspace.html))
+
 
 # Databricks ETL
 ## Partitioning
