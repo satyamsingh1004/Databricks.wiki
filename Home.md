@@ -1,3 +1,7 @@
+# Databricks ETL
+## Partitioning
+* Partition only if data bigger than 1 TB.
+
 # Unity Catalog 
 ## Permission Model
 ![271813287-f817e182-2af6-4371-a840-ab35e54e5996](https://github.com/satyamsingh1004/Databricks/assets/18613788/78074320-c399-44cf-9ed7-55dbffd19302)
