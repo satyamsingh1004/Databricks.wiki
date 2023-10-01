@@ -1,6 +1,9 @@
 # Databricks ETL
 ## Partitioning
 * Partition only if data bigger than 1 TB.
+* Use ZOrderBy instead to optimize file layout
+* ZOrderBy on predicate columns (join keys, where clause keys)
+* Analyze power bi query pattern and alter curated layer Zorder by
 
 # Unity Catalog 
 ## Permission Model
