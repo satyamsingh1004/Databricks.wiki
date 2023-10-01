@@ -40,6 +40,7 @@
 * Row level security and Column masking
 * Volumes integration (governing unstructured data - images, pdf etc)
 * Materialised views
+* Databricks Assistant
 
 ## Partitioning
 * Partition only if data bigger than 1 TB.
