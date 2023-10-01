@@ -13,7 +13,13 @@
 # Monitoring and Cost Optimisation
 * Azure Monitor to capture all events sent from Azure Databricks (clusters, dbfs, jobs, uc log etc)
 * Send cluster metrics to log analytics using these [Steps](https://github.com/howardwong-db/GangliaExport/blob/main/README.md)
-
+* DBR Runtime 13 onwards, new cluster UI metrics. New API available soon
+* Cluster driver logs to custom location. [Steps](https://learn.microsoft.com/en-us/azure/databricks/clusters/configure#cluster-log-delivery)
+* System tables Public Preview
+  * Current : Audit , Billable Usage and Data lineage: [Docs](https://learn.microsoft.com/en-us/azure/databricks/administration-guide/system-tables/), [Demo](https://www.databricks.com/resources/demos/tutorials/governance/system-tables?itm_data=demo_center)
+* Future: Compute, Orchestration
+* Audit logging into delta tables using DLT and generate dashboards. [Link](https://www.databricks.com/blog/2022/05/02/monitoring-your-databricks-lakehouse-platform-with-audit-logs.html)
+* DB SQL logging notebook which can help export query data into delta table for analysis
 # Platform and Network Design
 * Data exfiltration protection
   * Narrow down NSG rules to specific storage, sql, eventHub, Control plane
