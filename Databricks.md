@@ -1,3 +1,16 @@
+# Cluster Design and Sizing
+* Analyze past workloads
+  * Export Cluster metrics into delta table for a period of time. [Steps](https://github.com/howardwong-db/GangliaExport/blob/main/README.md)
+  * Analyze Cluster load (CPU/Memory/Driver) against Data volume/No of files
+  * Identify skew, spills
+  * T-Shirt size ETL to Small, Medium, Large load
+  * Provision clusters accordingly
+* Memory - D/E Series VM, Compute - F Series, Storage - F Series
+* Use Spot instances for Dev/Testing and Exploratory workspace
+* Cluster Policy to enforce VM, DBR, Scaling and other properties
+* Use tagging: Ex: Tag each job by engagement to determine cost by runs
+
+
 # Databricks ETL
 ## Partitioning
 * Partition only if data bigger than 1 TB.
@@ -9,6 +22,7 @@
 * https://github.com/alexott/databricks-nutter-repos-demo
 * Split code into testable chunks
    * Individual functions: DataFrame+Configuration in, DataFrame out
+
 # PowerBI/DBSQL
 * Best Practices MS Article on PowerBI/DBSQL: [blog 1](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-your-bi-with-microsoft-power-bi-and-lakehouse-in-azure/ba-p/3810649), [blog 2](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-your-bi-with-microsoft-power-bi-and-lakehouse-in-azure/ba-p/3816771), [blog 3](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-with-power-bi-and-lakehouse-in-azure-databricks-part-3/ba-p/3825010)
 # Unity Catalog 
