@@ -41,6 +41,7 @@
 * Volumes integration (governing unstructured data - images, pdf etc)
 * Materialised views
 * Databricks Assistant
+* Lakehouse AI
 
 ## Partitioning
 * Partition only if data bigger than 1 TB.
