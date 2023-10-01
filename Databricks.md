@@ -20,6 +20,7 @@
 * Future: Compute, Orchestration
 * Audit logging into delta tables using DLT and generate dashboards. [Link](https://www.databricks.com/blog/2022/05/02/monitoring-your-databricks-lakehouse-platform-with-audit-logs.html)
 * DB SQL logging notebook which can help export query data into delta table for analysis
+
 # Platform and Network Design
 * Data exfiltration protection
   * Narrow down NSG rules to specific storage, sql, eventHub, Control plane
@@ -36,6 +37,10 @@
 
 
 # Databricks ETL
+* Row level security and Column masking
+* Volumes integration (governing unstructured data - images, pdf etc)
+* Materialised views
+
 ## Partitioning
 * Partition only if data bigger than 1 TB.
 * Use ZOrderBy instead to optimize file layout
@@ -49,6 +54,8 @@
 
 # PowerBI/DBSQL
 * Best Practices MS Article on PowerBI/DBSQL: [blog 1](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-your-bi-with-microsoft-power-bi-and-lakehouse-in-azure/ba-p/3810649), [blog 2](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-your-bi-with-microsoft-power-bi-and-lakehouse-in-azure/ba-p/3816771), [blog 3](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-with-power-bi-and-lakehouse-in-azure-databricks-part-3/ba-p/3825010)
+
+
 # Unity Catalog 
 ## Permission Model
 ![271813287-f817e182-2af6-4371-a840-ab35e54e5996](https://github.com/satyamsingh1004/Databricks/assets/18613788/78074320-c399-44cf-9ed7-55dbffd19302)
