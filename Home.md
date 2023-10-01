@@ -5,6 +5,9 @@
 * ZOrderBy on predicate columns (join keys, where clause keys)
 * Analyze power bi query pattern and alter curated layer Zorder by
 
+# CI/CD for databricks
+* https://github.com/alexott/databricks-nutter-repos-demo
+
 # Unity Catalog 
 ## Permission Model
 ![271813287-f817e182-2af6-4371-a840-ab35e54e5996](https://github.com/satyamsingh1004/Databricks/assets/18613788/78074320-c399-44cf-9ed7-55dbffd19302)
