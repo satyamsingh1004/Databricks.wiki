@@ -8,7 +8,7 @@
 # CI/CD for databricks
 * https://github.com/alexott/databricks-nutter-repos-demo
 * Split code into testable chunks
-   Individual functions: DataFrame+Configuration in, DataFrame out
+   * Individual functions: DataFrame+Configuration in, DataFrame out
 
 # Unity Catalog 
 ## Permission Model
