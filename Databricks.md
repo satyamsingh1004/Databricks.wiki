@@ -10,6 +10,10 @@
 * Cluster Policy to enforce VM, DBR, Scaling and other properties
 * Use tagging: Ex: Tag each job by engagement to determine cost by runs
 
+# Monitoring and Cost Optimisation
+* Azure Monitor to capture all events sent from Azure Databricks (clusters, dbfs, jobs, uc log etc)
+* Send cluster metrics to log analytics using these [Steps](https://github.com/howardwong-db/GangliaExport/blob/main/README.md)
+
 # Platform and Network Design
 * Data exfiltration protection
   * Narrow down NSG rules to specific storage, sql, eventHub, Control plane
