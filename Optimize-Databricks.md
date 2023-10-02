@@ -5,4 +5,8 @@
 # bin packing (compaction) features
 ## Optimize & Z-order
 * [OPTIMIZE](https://docs.databricks.com/spark/latest/spark-sql/language-manual/delta-optimize.html) compacts the files to get a file size of up to 1GB, which is [configurable](https://docs.databricks.com/delta/tune-file-size.html#configure-delta-lake-to-control-data-file-size)
+* ZORDER, which physically sorts or co-locates data by chosen column(s).
+* Always choose high cardinality columns (for example: customer_id in an orders table) for Z-ordering. Date columns are usually low cardinality columns, so they should not be used for Z-order — they are a better fit as the partitioning columns.
+
+
 
