@@ -8,6 +8,7 @@
 * ZORDER, which physically sorts or co-locates data by chosen column(s).
 * Always choose high cardinality columns (for example: customer_id in an orders table) for Z-ordering. Date columns are usually low cardinality columns, so they should not be used for Z-order — they are a better fit as the partitioning columns.
 * For Z-order, choose the columns that are most frequently used in filter clauses or as join keys in the downstream queries.
+* Compute-optimized instance family is recommended for the OPTIMIZE command as it’s a compute-intensive operation
 
 
 
