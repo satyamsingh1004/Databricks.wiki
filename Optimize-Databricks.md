@@ -19,6 +19,12 @@
   * set spark.databricks.delta.properties.defaults.autoOptimize.optimizeWrite = true
   * set spark.databricks.delta.properties.defaults.autoOptimize.autoCompact = true
 
+## Partitioning
+* Databricks recommends not to partition tables under 1TB in size and let [ingestion time clustering](https://www.databricks.com/blog/2022/11/18/introducing-ingestion-time-clustering-dbr-112.html) automatically take effect. This feature will cluster the data based on the order the data was ingested by default for all tables.
+* You can partition by a column if you expect data in each partition to be at least 1GB
+* Always choose a low cardinality column — for example, year, date — as a partition column
+
+
 
 
 
