@@ -11,13 +11,13 @@
 * Compute-optimized instance family is recommended for the OPTIMIZE command as it’s a compute-intensive operation
 
 ## Auto Optimize
--- Table properties
-delta.autoOptimize.optimizeWrite = true 
-delta.autoOptimize.autoCompact = true
+* Table properties
+  * delta.autoOptimize.optimizeWrite = true 
+  * delta.autoOptimize.autoCompact = true
 
--- In Spark session conf for all new tables
-set spark.databricks.delta.properties.defaults.autoOptimize.optimizeWrite = true
-set spark.databricks.delta.properties.defaults.autoOptimize.autoCompact = true
+* In Spark session conf for all new tables
+  * set spark.databricks.delta.properties.defaults.autoOptimize.optimizeWrite = true
+  * set spark.databricks.delta.properties.defaults.autoOptimize.autoCompact = true
 
 
 
