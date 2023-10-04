@@ -24,6 +24,10 @@
 * You can partition by a column if you expect data in each partition to be at least 1GB
 * Always choose a low cardinality column — for example, year, date — as a partition column
 
+## File size tuning
+* In cases where the default file size targeted by Auto-optimize (128MB) or Optimize (1GB) isn’t working for you, you can fine-tune as
+  delta.targetFileSize = 134217728
+
 
 
 
