@@ -28,6 +28,10 @@
 * In cases where the default file size targeted by Auto-optimize (128MB) or Optimize (1GB) isn’t working for you, you can fine-tune as
   delta.targetFileSize = 134217728
 
+## Data Shuffling
+* Data shuffle occurs as a result of wide transformations such as joins, aggregations and window operations, among others.
+
+
 
 
 
