@@ -47,7 +47,18 @@
   to broadcast join
   Therefore, if you explicitly broadcast smaller tables using hints, it skips the shuffle altogether and your job will not need to wait for AQE’s 
   intervention to optimize the plan
-* 
+* Never broadcast a table bigger than 1GB because broadcast happens via the driver and a 1GB+ table will either cause OOM on the driver or make the 
+  drive unresponsive due to large GC pauses
+* The driver can only collect up to 1GB of data in memory at any given time, and anything more than that will trigger an error in the driver, causing 
+  the job to fail.
+* In [Photon](https://learn.microsoft.com/en-us/azure/databricks/runtime/photon), we have the executor-side broadcast.
+
+# Shuffle hash join over sort-merge join
+* In most cases Spark chooses sort-merge join (SMJ) when it can’t broadcast tables.Sort-merge joins are the most expensive ones. 
+* set spark.sql.join.preferSortMergeJoin = false
+* Setting the preferSortMergeJoin config option to false for each job is not necessary.
+
+# 
 
 
 
