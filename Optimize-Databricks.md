@@ -36,7 +36,18 @@
     set spark.sql.autoBroadcastJoinThreshold = <size in bytes>
 * Spark 3.0 and above comes with [AQE (Adaptive Query Execution)](https://docs.microsoft.com/en-us/azure/databricks/spark/latest/spark-sql/aqe), which can also convert the sort-merge join into broadcast hash join (BHJ) when the runtime statistics of any join side is smaller than the adaptive broadcast hash join threshold, which is 30MB by default. You can also increase this threshold by changing the following configuration
   set spark.databricks.adaptive.autoBroadcastJoinThreshold = <size in bytes>
-*
+* Note that broadcast hash join is not supported for a full outer join. For the right outer join, only the left-side table can be broadcast, and for other left joins only the right-side table can be broadcast.
+* If you’re running a driver with a lot of memory (32GB+), you can safely raise the broadcast thresholds to something like 200MB
+  set spark.sql.autoBroadcastJoinThreshold = 209715200;
+  set spark.databricks.adaptive.autoBroadcastJoinThreshold = 209715200;
+* Always explicitly broadcast smaller tables using hints or PySpark broadcast function
+  Why do we need to explicitly broadcast smaller tables if AQE can automatically broadcast smaller tables for us? 
+  The reason for this is that AQE optimizes queries while they are being executed.
+  Spark needs to shuffle the data on both sides and then only AQE can alter the physical plan based on the statistics of the shuffle stage and convert 
+  to broadcast join
+  Therefore, if you explicitly broadcast smaller tables using hints, it skips the shuffle altogether and your job will not need to wait for AQE’s 
+  intervention to optimize the plan
+* 
 
 
 
