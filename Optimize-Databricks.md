@@ -31,6 +31,13 @@
 ## Data Shuffling
 * Data shuffle occurs as a result of wide transformations such as joins, aggregations and window operations, among others.
 
+# Broadcast hash join
+* When executing joins, Spark automatically broadcasts tables less than 10MB; however, we may adjust this threshold to broadcast even larger tables
+    set spark.sql.autoBroadcastJoinThreshold = <size in bytes>
+* Spark 3.0 and above comes with [AQE (Adaptive Query Execution)](https://docs.microsoft.com/en-us/azure/databricks/spark/latest/spark-sql/aqe), which can also convert the sort-merge join into broadcast hash join (BHJ) when the runtime statistics of any join side is smaller than the adaptive broadcast hash join threshold, which is 30MB by default. You can also increase this threshold by changing the following configuration
+  set spark.databricks.adaptive.autoBroadcastJoinThreshold = <size in bytes>
+*
+
 
 
 
