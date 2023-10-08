@@ -74,6 +74,10 @@
    The optimal size of data to be processed per task should be 128MB approximately. 
 * If you are neither using auto-tune (AOS) nor manually fine-tuning the shuffle partitions, then as a rule of thumb set this to twice, or better 
   thrice, the number of total worker CPU cores
+  spark.conf.set(“spark.sql.shuffle.partitions”, 2*<number of total worker cores in cluster>)
+* If there is skewness in data, then fine-tuning the shuffle partitions will not help with data spills.In that case, you should first get rid of the data skew.
+
+## 
 
 
 
