@@ -139,6 +139,7 @@
 * DFP is automatically enabled in Databricks Runtime 6.1 and higher.
 
 ## Data Caching
+# Delta cache
 
 
 
