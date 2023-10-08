@@ -112,6 +112,8 @@
   significantly high volume (for example, a couple of GBs), which is problematic as a single CPU core might not have enough memory to fit that 
   exploded partition. As a consequence, for subsequent wide transformations, a lot of data might get spilled into the disk, which can significantly 
   impact the query performance.
+* When the explosion is happening due to a join operation, a simple solution would be to increase the number of shuffle partitions, which will 
+  decrease the size of the partition to much less than 128MB.
 
   
 
