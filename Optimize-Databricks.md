@@ -84,6 +84,15 @@
 * In the tasks summary metrics, if you see a huge difference between the min and max shuffle read size, that’s also an indication of data skewness
 * Even after fine-tuning the number of shuffle partitions, if there are a lot of data spills, then this might actually be because of skewness
 # Skew remediation
+* Filter skewed values
+  If it’s possible to filter out the values around which there is a skew, then that will easily solve the issue. If you join using a column with a lot of null values, for example, you’ll have data skew. In this scenario, filtering out the null values will resolve the issue.
+* Skew hints
+  In the case where you are able to identify the table, the column, and preferably also the values that are causing data skew, then you can explicitly 
+  tell Spark about it using [skew hints](https://docs.microsoft.com/en-us/azure/databricks/delta/join-performance/skew-join) so that Spark can try to 
+  resolve it for you.
+  SELECT /*+ SKEW(’table’, ’column_name’, (value1, value2)) */ * FROM table
+* AQE skew optimization
+  
 
 
 
