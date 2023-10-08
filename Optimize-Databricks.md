@@ -130,6 +130,17 @@
   dependent. It works for data sources like Parquet, Delta, Cassandra, JDBC, etc., but it will not work for data sources like text, JSON, XML, etc.
 
 # Partition pruning
+* To leverage partition pruning, all you have to do is provide a filter on the column(s) being used as table partition(s).
+
+# Dynamic partition pruning (DPP)
+* It’s enabled by default on Spark 3.0+.
+
+# Dynamic file pruning (DFP)
+* DFP is automatically enabled in Databricks Runtime 6.1 and higher.
+
+## Data Caching
+
+
 
 
 
