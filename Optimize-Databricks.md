@@ -92,6 +92,18 @@
   resolve it for you.
   SELECT /*+ SKEW(’table’, ’column_name’, (value1, value2)) */ * FROM table
 * AQE skew optimization
+  Spark 3.0+’s [AQE](https://docs.databricks.com/spark/latest/spark-sql/aqe.html#dynamically-handle-skew-join) can also dynamically solve the data 
+  skew for you. It’s by default enabled.
+  By default any partition that has at least 256MB of data and is at least 5 times bigger in size than the average partition size will be considered 
+  as a skewed partition by AQE. You can also change these values to fine-tune default AQE behavior
+  When your job has more than 2,000 shuffle partitions, Spark can no longer keep track of specific shuffle block size
+* Salting
+  It’s a strategy for breaking a large skewed partition into smaller partitions by appending random integers as suffixes to skewed column values. 
+  example [notebook](https://www.databricks.training/spark-ui-simulator/experiment-1596/v002-S/index.html)
+  salting should be the last choice, not the first, as it requires code changes. Hints and AQE solutions are much simpler to implement.
+
+## Data Explosion
+
   
 
 
