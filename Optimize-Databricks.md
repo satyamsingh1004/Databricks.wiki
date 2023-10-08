@@ -115,6 +115,25 @@
 * When the explosion is happening due to a join operation, a simple solution would be to increase the number of shuffle partitions, which will 
   decrease the size of the partition to much less than 128MB.
 
+## Data Skipping and Pruning
+# Delta data skipping
+* Delta [data skipping](https://docs.databricks.com/delta/data-skipping.html#data-skipping-with-z-order-indexes-for-delta-lake) automatically collects 
+  the stats (min, max, etc.) for the first 32 columns for each underlying Parquet file when you write data into a Delta table.
+
+# Column pruning
+* To avoid scanning extraneous data, always inquire about what columns are truly part of the workload computation and are needed by downstream 
+  queries. Only those columns should be selected from the source database. 
+
+# Predicate pushdown
+* This aims at pushing down the filtering to the “bare metal” — i.e., a data source engine.
+* To leverage the predicate pushdown, all you need to do is add filters when reading data from source tables. Predicate pushdown is data source engine 
+  dependent. It works for data sources like Parquet, Delta, Cassandra, JDBC, etc., but it will not work for data sources like text, JSON, XML, etc.
+
+# Partition pruning
+
+
+
+
   
 
 
