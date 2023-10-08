@@ -77,7 +77,14 @@
   spark.conf.set(“spark.sql.shuffle.partitions”, 2*<number of total worker cores in cluster>)
 * If there is skewness in data, then fine-tuning the shuffle partitions will not help with data spills.In that case, you should first get rid of the data skew.
 
-## 
+## Data Skewness
+* [Data skew](https://docs.databricks.com/optimizations/skew-join.html#skew-join-optimization) is the situation where only a few CPU cores wind up processing a huge amount of data due to uneven data distribution.
+# Identification of skew
+* If all the Spark tasks for the shuffle stage are finished and just one or two of them are hanging for a long time, that’s an indication of skew.
+* In the tasks summary metrics, if you see a huge difference between the min and max shuffle read size, that’s also an indication of data skewness
+* Even after fine-tuning the number of shuffle partitions, if there are a lot of data spills, then this might actually be because of skewness
+# Skew remediation
+
 
 
 
