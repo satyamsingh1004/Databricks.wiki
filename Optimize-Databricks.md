@@ -103,6 +103,15 @@
   salting should be the last choice, not the first, as it requires code changes. Hints and AQE solutions are much simpler to implement.
 
 ## Data Explosion
+* During a Spark job execution after a certain transformation step, you may see an unusually big rise in data volume, which is considered a data 
+  explosion.
+* The following are some of the most prevalent transformations that can result in a data explosion:
+  Explode function - The explode operation is represented by the Generate node in Spark UI 
+  Join operation - While reading input data from sources like Parquet, Delta, etc., Spark approximately reads 128MB per task per core, which is a very 
+  decent partition size to fit inside the memory available to each CPU core. But due to data explosion, the 128MB data might get converted into a 
+  significantly high volume (for example, a couple of GBs), which is problematic as a single CPU core might not have enough memory to fit that 
+  exploded partition. As a consequence, for subsequent wide transformations, a lot of data might get spilled into the disk, which can significantly 
+  impact the query performance.
 
   
 
