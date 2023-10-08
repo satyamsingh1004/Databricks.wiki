@@ -58,7 +58,22 @@
 * set spark.sql.join.preferSortMergeJoin = false
 * Setting the preferSortMergeJoin config option to false for each job is not necessary.
 
-# 
+# Leverage cost-based optimizer (CBO)
+* The CBO is enabled by default.
+
+## Data Spilling
+* Spilling needs to be avoided at all costs and in doing so, we must tune the number of shuffle partitions. 
+* AQE auto-tuning
+  set spark.sql.shuffle.partitions=auto
+  reduce the value of the per partition size used by AQE to determine the initial shuffle partition number (default 128MB) as follows:
+  -- setting to 16MB for example
+  set spark.databricks.adaptive.autoOptimizeShuffle.preshufflePartitionSizeInBytes = 16777216
+* Manually fine-tune
+   As a rule of thumb, we need to make sure that after tuning the number of shuffle partitions, each task should approximately be processing 128MB to 
+   200MB of data
+   The optimal size of data to be processed per task should be 128MB approximately. 
+* If you are neither using auto-tune (AOS) nor manually fine-tuning the shuffle partitions, then as a rule of thumb set this to twice, or better 
+  thrice, the number of total worker CPU cores
 
 
 
