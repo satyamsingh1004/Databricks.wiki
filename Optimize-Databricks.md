@@ -148,18 +148,25 @@
   cloud). To explicitly enable the Delta caching, set the following configuration:
   set spark.databricks.io.cache.enabled = true
 
+# Spark cache
+* Using cache() and persist() methods, Spark provides an optimization mechanism to [cache](https://spark.apache.org/docs/latest/rdd-programming- 
+  guide.html#rdd-persistence) the intermediate computation of a Spark DataFrame so they can be reused in subsequent actions.
+* Similarly, you can also cache a table using the [CACHE TABLE](https://spark.apache.org/docs/3.0.0-preview/sql-ref-syntax-aux-cache-cache-table.html) 
+  command. There are different [cache modes](https://spark.apache.org/docs/latest/rdd-programming-guide.html#which-storage-level-to-choose) that allow 
+  you to choose where to store the cached data (in the memory, in the disk, in the memory and the disk, with or without serialization, etc.).
+* Spark caching is only useful when more than one Spark action (for instance, count, saveAsTable, write, etc.) is being executed on the same DataFrame
+* Databricks recommends using Delta caching instead of Spark caching, as Delta caching provides better performance outcomes. The data stored in the 
+  disk cache can be read and operated on faster than the data in the Spark cache. This is because the disk cache uses efficient decompression 
+  algorithms and outputs data in the optimal format for further processing using whole-stage code generation.
+* Any compute-heavy workload (with a lot of wide transformations like joins and aggregations) would benefit from Delta caching, especially when 
+  reading from the same tables over and over. Always use Delta cache-enabled instances for those workloads.
 
-
-
-
-
-  
-
-
-
-
-
-
-
-
+## Intermediate Results — When to Persist Them
+* the better approach would be to [create temp views](https://docs.databricks.com/spark/latest/spark-sql/language-manual/sql-ref-syntax-ddl-create- 
+  view.html#create-view) instead of materialized Delta tables since temp views are lazily evaluated and are actually not materialized.
+* Always turn an intermediate table into a temporary view if it is used only once in the same Spark job
+* If an intermediate table is being used more than once in the same Spark job, you should leave it as a Delta table rather than turning it into a 
+  temporary view since using a temporary view can cause Spark to execute the related query in part more than once. It is strongly advised to use Delta 
+  cache-enabled worker instances in this situation so that the temporary table can be automatically cached in worker SSD drives to speed up the 
+  scanning.
 
