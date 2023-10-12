@@ -215,4 +215,46 @@ General Purpose | Used in absence of specific requirementsTo run VACUUM Delta co
 </body>
 </html>
 
+* Never choose a single worker for a production job, as it will be the single point for failure
+* Start with 2-4 workers for small workloads (for example, a job with no wide transformations like joins and aggregations)
+* Start with 8-10 workers for medium to big workloads that involve wide transformations like joins and aggregations, then scale up if necessary
+* Fine-tune the shuffle partitions when applicable to fully engage all cluster cores
+* Remember that if shuffle partitions are fine-tuned and data skew and spill issues are addressed, adding additional workers will not result in a 
+  higher cost. In this situation, adding more workers will proportionally reduce the total execution time, resulting in a cost that is more or less 
+  the same.
+* always set the number of shuffle partitions as a multiplication of the total number of worker cores.
+  set spark.sql.shuffle.partitions = M*<number of total cores in cluster>
+
+# Spot instances
+* Great for interactive ad hoc/shared clusters
+* Can use them for production jobs without SLAs
+* Not recommended for production jobs with tight SLAs
+* Never use spot instances for the driver
+
+# Ganglia UI
+* Ganglia UI is your friend to make sure that all the cores are fully engaged.
+* The average cluster load should always be greater than 80%
+* During query execution, all squares in the cluster load distribution graph (on the left in the UI) should be red (with the exception of the driver 
+  node), indicating that all worker cores are fully engaged
+* The use of cluster memory should be maximized (at least 60%-70%, or even more)
+
+# Instance pools
+* [Databricks pools](https://docs.microsoft.com/en-us/azure/databricks/clusters/instance-pools/) reduce cluster start and autoscaling times by 
+  maintaining a set of idle, ready-to-use instances.
+* When a cluster is attached to a pool, cluster nodes are created using the pool’s idle instances. When instances are idle in the pool, they only 
+  incur Azure VM costs and no DBU costs.
+* Pools are recommended for workloads with tight SLAs, where fast access to additional compute resources is a requirement (i.e., fast autoscaling) to 
+  improve processing time while minimizing cost.
+
+## Other
+* For shuffle-heavy workloads, it is recommended to use fewer larger node sizes, which will help with reducing network I/O when transferring data 
+  between nodes
+* Choosing workers with a large amount of RAM (>128GB) can help jobs perform more efficiently but can also lead to long pauses during garbage 
+  collection, which negatively impacts the performance and in some cases can cause job failure. Therefore, it’s not recommended to choose workers with 
+  more than 128GB RAM.
+* Don’t call collect() functions to collect data on the driver
+* Prefer Delta cache over Spark cache
+* 
+
+
 
