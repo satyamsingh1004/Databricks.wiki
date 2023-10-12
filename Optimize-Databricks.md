@@ -170,3 +170,14 @@
   cache-enabled worker instances in this situation so that the temporary table can be automatically cached in worker SSD drives to speed up the 
   scanning.
 
+## Merge optimizations
+* for the merge-heavy tables, it’s recommended to have smaller file sizes from 16MB to 64MB, varying on a case-by-case basis and workload. 
+* Partition pruning - Provide the partition filters in the ON clause of the merge operation to discard the irrelevant partitions.
+* File pruning - Provide Z-order columns (if any) as filters in the ON clause of the merge operation to discard the irrelevant files. You can add 
+  multiple conditions using the AND operator in the ON clause
+* Broadcast join - Since Delta merge performs joins behind the scene, you can speed it up by explicitly broadcasting the source DataFrame to be merged 
+  in the target Delta table if the source DataFrame is small enough (<= 200MB)
+* Low shuffle merge - With this “[low shuffle](https://docs.microsoft.com/en-us/azure/databricks/delta/optimizations/low-shuffle-merge)” MERGE, only 
+  updated rows will be reorganized by the operation, while unchanged rows remain in the same order and file grouping they were in before the operation
+
+
