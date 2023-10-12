@@ -179,5 +179,40 @@
   in the target Delta table if the source DataFrame is small enough (<= 200MB)
 * Low shuffle merge - With this “[low shuffle](https://docs.microsoft.com/en-us/azure/databricks/delta/optimizations/low-shuffle-merge)” MERGE, only 
   updated rows will be reorganized by the operation, while unchanged rows remain in the same order and file grouping they were in before the operation
+* Low shuffle merge is enabled by default in Databricks Runtime 10.4 and above.
+
+## Data Purging
+* Vaccum - The default threshold is 7 days.
+  deltaTable.deletedFileRetentionDuration  = “interval 15 days”
+  The default retention period of log files is 30 days, configurable through the delta.logRetentionDuration.
+  Set deltaTable.deletedFileRetentionDuration and delta.logRetentionDuration to the same value to have the same retention for data and transaction 
+  history
+  Never run this command as part of your job but run it as a separate job on a dedicated job cluster, usually clubbed with the OPTIMIZE command
+
+## DLT
+* DLT is a managed ETL framework
+
+## Databricks Cluster Configuration and Tuning
+* Never use an all-purpose cluster for an automated job;
+* Always use autoscaling when running ad hoc queries, interactive notebook execution, and developing/testing pipelines using interactive clusters with 
+  minimum workers set to 1. The combination of both can bring good cost savings.
+* Autoscaling should not be used for Spark Structured Streaming workloads because once the cluster scales up, it is tough to determine when to scale 
+  it down. 
+* Instance types based on workloads
+  <html>
+<body>
+<!--StartFragment-->
+
+VM Category | Workload Type
+-- | --
+Memory Optimized | For ML workloadsWhere a lot of shuffle and spills are involvedWhen Spark caching is needed
+Compute Optimized | Structured Streaming jobsELT with full scan and no data reuseTo run OPTIMIZE and Z-order Delta commands
+Storage Optimized | To leverage Delta cachingML and DL workloads with data cachingFor ad hoc and interactive data analysis
+GPU Optimized | ML and DL workloads with an exceptionally high memory requirement
+General Purpose | Used in absence of specific requirementsTo run VACUUM Delta command
+
+<!--EndFragment-->
+</body>
+</html>
 
 
