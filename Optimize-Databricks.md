@@ -140,6 +140,13 @@
 
 ## Data Caching
 # Delta cache
+* The [Delta cache](https://docs.microsoft.com/en-us/azure/databricks/delta/optimizations/delta-cache) accelerates data reads by creating copies of 
+  remote files in nodes’ local storage (SSD drives) using a fast intermediate data format.
+* Use Accelerated instances with Delta cache enabled by default (such as Standard_E16ds_v4 in the memory-optimized category and Standard_L4s in the 
+  storage-optimized category in Azure cloud
+* Delta cache can be enabled on the workers of other instance families with SSD drives (such as Fsv2-series in the compute-optimized category in Azure 
+  cloud). To explicitly enable the Delta caching, set the following configuration:
+  set spark.databricks.io.cache.enabled = true
 
 
 
