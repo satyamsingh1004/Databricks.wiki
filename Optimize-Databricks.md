@@ -254,7 +254,15 @@ General Purpose | Used in absence of specific requirementsTo run VACUUM Delta co
   more than 128GB RAM.
 * Don’t call collect() functions to collect data on the driver
 * Prefer Delta cache over Spark cache
-* 
+
+## Clusters
+* The primary cost of a cluster includes the Databricks Units (DBUs) consumed by the cluster and the cost of the underlying resources needed to run 
+  the cluster.
+* Cluster mode - Single Node clusters are intended for jobs that use small amounts of data or non-distributed workloads such as single-node machine 
+  learning libraries. Multi Node clusters are for larger jobs with distributed workloads.
+* Providing a large amount of RAM can help jobs perform more efficiently but can also lead to delays during garbage collection.
+
+
 
 
 
