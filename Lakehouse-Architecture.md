@@ -6,9 +6,13 @@
   the data lake concept.
 
 # History
-* In the early days of DM, the relational database was the primary method that companies used to collect, store, and analyze data (as the amount of 
-  data that needed to be stored was relatively small). But laster as the data volume increased, the companies ended up with dozens of disconnected 
+* In the early days of DM, the **relational database** was the primary method that companies used to collect, store, and analyze data (as the amount 
+  of data that needed to be stored was relatively small). But laster as the data volume increased, the companies ended up with dozens of disconnected 
   databases. (decentralized, fragmented stores of data, called data silos)
+* **Data warehouses** were born to meet this need and to unite disparate databases across the organization.
+  Data warehouses only supported BI and reporting use cases, no support for AI/ML. They also lacked scalability and flexibility.
+* This started the push for yet another DM solution: **data lakes** that could offer repositories for raw data in a variety of formats.
+
 
 # Lakehouse
 * This new architecture merges the best parts from data lakes with the best parts from data warehouses. 
