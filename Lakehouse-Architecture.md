@@ -6,16 +6,34 @@
   the data lake concept.
 
 # History
+## Database
 * In the early days of DM, the **relational database** was the primary method that companies used to collect, store, and analyze data (as the amount 
   of data that needed to be stored was relatively small). But laster as the data volume increased, the companies ended up with dozens of disconnected 
   databases. (decentralized, fragmented stores of data, called data silos)
+## Data warehouses
 * **Data warehouses** were born to meet this need and to unite disparate databases across the organization.
   Data warehouses only supported BI and reporting use cases, no support for AI/ML. They also lacked scalability and flexibility.Vendor Lock-ins.
+## Data lakes
 * This started the push for yet another DM solution: **data lakes** that could offer repositories for raw data in a variety of formats.
-
+* Data lake does not support ACID transactions.
+### Challenges of data lakes
+* Appending data is hard: appending new data into the data lake while also trying to read it causes data consistency issues
+* Modification of existing data is difficult
+* Combining real-time operations and batch leads to inconsistencies because data lakes don’t support transactions.
+* It’s costly to keep historical data versions
+* Data lakes perform poorly
+* You may have data quality issues
 
 # Lakehouse
 * This new architecture merges the best parts from data lakes with the best parts from data warehouses. 
+* A lakehouse is a new DM architecture that enables users to do everything from BI, SQL analytics, data science, and ML on a single platform. 
+* The lakehouse takes an opinionated approach to building data lakes by adding data warehousing attributes — reliability, performance, and quality, 
+  while retaining the openness and scale of data lakes
+## It supports
+* ACID transactions
+* Handling large metadata
+* Indexing
+* Schema validation
 
 # Terminologies
 * Data management (DM) consists of methods, architectural techniques, and tools for gaining access to and managing delivery of data in a consistent 
