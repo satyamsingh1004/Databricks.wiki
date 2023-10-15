@@ -35,6 +35,9 @@
 * Indexing
 * Schema validation
 
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f9d492a2-9c66-4bc3-9afc-61699fed0b7d)
+
+
 # Terminologies
 * Data management (DM) consists of methods, architectural techniques, and tools for gaining access to and managing delivery of data in a consistent 
   way across different data types in a company. The purpose of DM on an enterprise-wide scale is to fulfill all data requirements for use cases, 
