@@ -29,18 +29,22 @@
 * A lakehouse is a new DM architecture that enables users to do everything from BI, SQL analytics, data science, and ML on a single platform. 
 * The lakehouse takes an opinionated approach to building data lakes by adding data warehousing attributes — reliability, performance, and quality, 
   while retaining the openness and scale of data lakes
-## It supports
-* ACID transactions
-* Handling large metadata
-* Indexing
-* Schema validation
-* Unified streaming and batch data processing
-
-![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f9d492a2-9c66-4bc3-9afc-61699fed0b7d)
-
 * Delta Lake addresses the data reliability problems that have plagued data lakes, making them data swamps.
 * This pattern of building a central, reliable, and efficient single source of truth for data in an open format for use cases ranging from BI to ML 
   with decoupled storage and compute is the foundation of the lakehouse approach.
+
+## It supports
+* ACID transactions
+* Handling large metadata - Delta Lake stores the metadata information of a table or directory in the transaction log instead of the metastore. 
+* Indexing
+* Schema validation and management - Delta Lake automatically validates that the schema of the DataFrame being written is compatible with the schema 
+  of the table
+* Unified streaming and batch data processing
+* Data versioning and time travel
+* Audit log
+
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f9d492a2-9c66-4bc3-9afc-61699fed0b7d)
+
 
 ## Delta Engine
 * Delta Engine comprises three critical components:
