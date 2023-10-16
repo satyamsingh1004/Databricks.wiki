@@ -34,8 +34,23 @@
 * Handling large metadata
 * Indexing
 * Schema validation
+* Unified streaming and batch data processing
 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f9d492a2-9c66-4bc3-9afc-61699fed0b7d)
+
+* Delta Lake addresses the data reliability problems that have plagued data lakes, making them data swamps.
+* This pattern of building a central, reliable, and efficient single source of truth for data in an open format for use cases ranging from BI to ML 
+  with decoupled storage and compute is the foundation of the lakehouse approach.
+
+## Delta Engine
+* Delta Engine comprises three critical components:
+* Vectorized query engine:  This includes a new massively parallel processing (MPP) engine built from scratch in C++ and a fully vectorized engine for 
+  modern Single nstruction, Multiple Data (SIMD) hardware.
+* Improved query optimizer:  An improved cost-based optimizer for better physical plans is included as well as an adaptive query execution that can 
+  dynamically re-plan while executing. This also includes dynamic partition pruning and runtime filters to skip irrelevant data
+* Intelligent caching: Delta Engine automatically caches input data and load balances across a cluster. It also leverages the advances in non-volatile 
+  memory express (NVMe) solid-state drive (SSD) hardware with state-of-the-art columnar compression techniques and can improve interactive and 
+  reporting workloads performance by up to ten times.
 
 
 # Terminologies
