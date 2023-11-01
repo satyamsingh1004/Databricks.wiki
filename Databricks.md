@@ -1,5 +1,8 @@
 # Cluster Design and Sizing
 * Photon will intelligently accelerate parts of a workload through a vectorized Spark engine with which customers see a 3x to 8x increase in performance. The massive increase in performance leads to quicker jobs and consequently lower total costs.
+*  Workloads with smaller amounts of data should only require lower memory instance types 
+* scaling vertically (using more powerful instance types) over scaling horizontally (adding more nodes) is recommended for complex workloads consisting of a lot of wide transformations requiring data shuffling.
+* Spot instances are spare VMs offered by the underlying cloud provider which are put up for bidding in a live marketplace. These instances can enable steep discounts, sometimes offering up to 90% reductions in instance compute costs. The trade off with spot instances is that they can be taken back by the underlying cloud provider at any time with a short notice period (2 minutes for AWS, 30 seconds for Azure and GCP).
 * Analyze past workloads
   * Export Cluster metrics into delta table for a period of time. [Steps](https://github.com/howardwong-db/GangliaExport/blob/main/README.md)
   * Analyze Cluster load (CPU/Memory/Driver) against Data volume/No of files
