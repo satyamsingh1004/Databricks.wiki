@@ -3,6 +3,7 @@
 *  Workloads with smaller amounts of data should only require lower memory instance types 
 * scaling vertically (using more powerful instance types) over scaling horizontally (adding more nodes) is recommended for complex workloads consisting of a lot of wide transformations requiring data shuffling.
 * Spot instances are spare VMs offered by the underlying cloud provider which are put up for bidding in a live marketplace. These instances can enable steep discounts, sometimes offering up to 90% reductions in instance compute costs. The trade off with spot instances is that they can be taken back by the underlying cloud provider at any time with a short notice period (2 minutes for AWS, 30 seconds for Azure and GCP).
+spot instances are best suited for development and staging environments.
 * Analyze past workloads
   * Export Cluster metrics into delta table for a period of time. [Steps](https://github.com/howardwong-db/GangliaExport/blob/main/README.md)
   * Analyze Cluster load (CPU/Memory/Driver) against Data volume/No of files
@@ -13,6 +14,12 @@
 * Use Spot instances for Dev/Testing and Exploratory workspace
 * Cluster Policy to enforce VM, DBR, Scaling and other properties
 * Use tagging: Ex: Tag each job by engagement to determine cost by runs
+*When sizing your cluster, consider:
+How much data will your workload consume?
+What’s the computational complexity of your workload?
+Where are you reading data from?
+How is the data partitioned in external storage?
+How much parallelism do you need?
 
 # Monitoring and Cost Optimisation
 * Azure Monitor to capture all events sent from Azure Databricks (clusters, dbfs, jobs, uc log etc)
@@ -24,6 +31,7 @@
 * Future: Compute, Orchestration
 * Audit logging into delta tables using DLT and generate dashboards. [Link](https://www.databricks.com/blog/2022/05/02/monitoring-your-databricks-lakehouse-platform-with-audit-logs.html)
 * DB SQL logging notebook which can help export query data into delta table for analysis
+* One common mis-optimization, when it comes to storage, is neglecting to use lifecycle management where possible. If your storage lifecycle ages objects out before they can be vacuumed by Delta, your tables may break; be sure to test any lifecycle policies on non-production data before implementing them more widely. 
 
 # Platform and Network Design
 * Data exfiltration protection
