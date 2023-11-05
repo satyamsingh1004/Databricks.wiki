@@ -25,7 +25,7 @@
 * You may have data quality issues
 
 # Lakehouse
-* This new architecture merges the best parts from data lakes with the best parts from data warehouses. 
+* This new architecture merges the best parts from data lakes with the best parts from data warehouses. 
 * A lakehouse is a new DM architecture that enables users to do everything from BI, SQL analytics, data science, and ML on a single platform. 
 * The lakehouse takes an opinionated approach to building data lakes by adding data warehousing attributes — reliability, performance, and quality, 
   while retaining the openness and scale of data lakes
