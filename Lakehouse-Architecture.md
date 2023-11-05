@@ -43,6 +43,8 @@
 * Data versioning and time travel
 * Audit log
 
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/30392445-32b5-4ba2-9175-ca448ee7ba15)
+
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f9d492a2-9c66-4bc3-9afc-61699fed0b7d)
 
 
