@@ -20,6 +20,19 @@ What’s the computational complexity of your workload?
 Where are you reading data from?
 How is the data partitioned in external storage?
 How much parallelism do you need?
+*  For simple ETL style workloads that use narrow transformations only (transformations where each input partition will contribute to only one output partition), focus on a compute-optimized configuration. 
+* If you expect a lot of shuffles, then the amount of memory is important, as well as storage to account for data spills. Fewer large instances can reduce network I/O when transferring data between machines during shuffle-heavy workloads.
+* If you expect many re-reads of the same data, then your workloads may benefit from caching. Consider a storage optimized configuration with Delta Cache.
+* Basic batch ETL- Simple batch ETL jobs that don’t require wide transformations, such as joins or aggregations, typically benefit from clusters that are compute-optimized
+Autoscaling is not recommended since compute and storage should be pre-configured for the use case.
+* Data analysis - single cluster with large memory
+Consider enabling autoscaling based on the analyst’s typical workload.
+* Complex batch ETL - More complex ETL jobs, such as processing that requires unions and joins across multiple tables, will probably work best when you can minimize the amount of data shuffled. Since reducing the number of workers in a cluster will help minimize shuffles. More complex ETL jobs, such as processing that requires unions and joins across multiple tables, will probably work best when you can minimize the amount of data shuffled. Since reducing the number of workers in a cluster will help minimize shuffles. Autoscaling is not recommended since compute and storage should be pre-configured for the use case.
+* Training machine learning models - Since initial iterations of training a machine learning model are often experimental, a smaller cluster such as cluster A is a good choice. A smaller cluster will also reduce the impact of shuffles.
+If stability is a concern, or for more advanced stages, a larger cluster such as cluster B or C may be a good choice.
+Recommended worker types are storage optimized with Delta Caching enabled to account for repeated reads of the same data and to enable caching of training data. 
+typical machine learning jobs will often consume all available nodes, in which case autoscaling will provide no benefit.
+
 
 # Monitoring and Cost Optimisation
 * Azure Monitor to capture all events sent from Azure Databricks (clusters, dbfs, jobs, uc log etc)
@@ -79,6 +92,7 @@ How much parallelism do you need?
 
 ## Other
 * There will only be one Metastore per cloud region
+* Databricks recommends using Structured Streaming with trigger AvailableNow for incremental workloads that do not have low latency requirements.
 
 
 
