@@ -15,11 +15,11 @@ spot instances are best suited for development and staging environments.
 * Cluster Policy to enforce VM, DBR, Scaling and other properties
 * Use tagging: Ex: Tag each job by engagement to determine cost by runs
 *When sizing your cluster, consider:
-How much data will your workload consume?
-What’s the computational complexity of your workload?
-Where are you reading data from?
-How is the data partitioned in external storage?
-How much parallelism do you need?
+   How much data will your workload consume?
+   What’s the computational complexity of your workload?
+   Where are you reading data from?
+   How is the data partitioned in external storage?
+   How much parallelism do you need?
 *  For simple ETL style workloads that use narrow transformations only (transformations where each input partition will contribute to only one output partition), focus on a compute-optimized configuration. 
 * If you expect a lot of shuffles, then the amount of memory is important, as well as storage to account for data spills. Fewer large instances can reduce network I/O when transferring data between machines during shuffle-heavy workloads.
 * If you expect many re-reads of the same data, then your workloads may benefit from caching. Consider a storage optimized configuration with Delta Cache.
