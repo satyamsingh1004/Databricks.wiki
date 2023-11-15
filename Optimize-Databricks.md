@@ -271,6 +271,8 @@ Streaming use cases where latency in the order of minutes is acceptable.
 MERGE INTO is the preferred method of writing into Delta Lake.
 CREATE TABLE AS SELECT or INSERT INTO are commonly used operations.
 
+* To ameliorate skew, Delta Lake on Databricks SQL accepts skew hints in queries.
+
 
 
 
