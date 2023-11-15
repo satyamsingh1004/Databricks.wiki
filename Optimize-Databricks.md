@@ -277,6 +277,21 @@ If the skew is known, manual skew hints can be provided. See [Skew join optimiza
 With Databricks Runtime 7.3 and above, skew join hints are not required. Skew is automatically taken care of if [adaptive query execution](https://learn.microsoft.com/en-us/azure/databricks/optimizations/aqe) (AQE) and spark.sql.adaptive.skewJoin.enabled are both enabled.
 
 
+# Run analyze table to collect table statistics
+Run analyze table to collect statistics on the entire table for the query planner. See [ANALYZE TABLE](https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/sql-ref-syntax-aux-analyze-table).
+
+SQL
+
+Copy
+ANALYZE TABLE mytable COMPUTE STATISTICS FOR ALL COLUMNS;
+This information is persisted in the metastore and helps the query optimizer by:
+
+Choosing the proper join type.
+Selecting the correct build side in a hash-join.
+Calibrating the join order in a multi-way join.
+It should be run alongside OPTIMIZE on a daily basis and is recommended on tables < 5TB. The only caveat is that analyze table is not incremental.
+
+
 
 
 
