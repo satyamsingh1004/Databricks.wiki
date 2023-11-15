@@ -273,6 +273,10 @@ CREATE TABLE AS SELECT or INSERT INTO are commonly used operations.
 
 * To ameliorate skew, Delta Lake on Databricks SQL accepts skew hints in queries.
 
+If the skew is known, manual skew hints can be provided. See [Skew join optimization](https://learn.microsoft.com/en-us/azure/databricks/optimizations/skew-join).
+With Databricks Runtime 7.3 and above, skew join hints are not required. Skew is automatically taken care of if [adaptive query execution](https://learn.microsoft.com/en-us/azure/databricks/optimizations/aqe) (AQE) and spark.sql.adaptive.skewJoin.enabled are both enabled.
+
+
 
 
 
