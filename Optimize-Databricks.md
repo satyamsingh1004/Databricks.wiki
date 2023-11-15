@@ -265,4 +265,12 @@ General Purpose | Used in absence of specific requirementsTo run VACUUM Delta co
 
 
 
+*Auto Optimize is particularly useful in the following scenarios:
+
+Streaming use cases where latency in the order of minutes is acceptable.
+MERGE INTO is the preferred method of writing into Delta Lake.
+CREATE TABLE AS SELECT or INSERT INTO are commonly used operations.
+
+
+
 
