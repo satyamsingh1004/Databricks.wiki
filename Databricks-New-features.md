@@ -6,5 +6,6 @@
 * Semantics Cataloging and Discovery
 * Automated Management and Optimization: AI models can optimize data layout, partitioning and indexing based on data usage
 
+[Predictive I/O for Updates](https://www.databricks.com/blog/announcing-ga-predictive-io-updates-faster-dml-queries)
 
 
