@@ -2,6 +2,9 @@
 
 [Data Intelligence Platform](https://www.databricks.com/blog/what-is-a-data-intelligence-platform)
 * It understands the semantics of the enterprise data
+* Natural language access
+* Semantics Cataloging and Discovery
+* 
 
 
 
