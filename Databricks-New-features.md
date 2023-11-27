@@ -4,7 +4,7 @@
 * It understands the semantics of the enterprise data
 * Natural language access
 * Semantics Cataloging and Discovery
-* 
+* Automated Management and Optimization: AI models can optimize data layout, partitioning and indexing based on data usage
 
 
 
