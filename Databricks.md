@@ -96,9 +96,13 @@ typical machine learning jobs will often consume all available nodes, in which c
 * For one-off ingestions, consider using the command COPY INTO instead. See [Get started using COPY INTO to load data](https://learn.microsoft.com/en-us/azure/databricks/ingestion/copy-into/).
 
 # Architecture
-* DF -> unresolved logical plan -> resolved logical plan -> optimized logical plan -> physical plan
+* DF -> unresolved logical plan -> resolved logical plan -> optimized logical plan -> physical plans ->(Cost based optimizer) optimal physical plan
+One of the most important optimizations at this stage is predicate pushdown to the data source level.
 
 * Actions trigger the scheduler, which builds a directed acyclic graph (called the DAG), based on the dependencies between RDD transformations.
+
+* Debugging Spark SQL Queries
+we have explain and printSchema functions on DataFrames
 
 * Lazy evaluation allows Spark to combine operations that don’t require communication with the driver (called transformations with one-to-one dependencies) to avoid doing multiple passes through the data.
 
@@ -152,6 +156,59 @@ distinct | Expensive
 * Tungsten:
 Tungsten’s representation is substantially smaller than objects serialized using Java or even Kryo serializers and also the serialization times can be substantially faster than with native serialization.
 By avoiding the memory and GC overhead of regular Java objects, Tungsten is able to process larger datasets than the same handwritten aggregations. Tungsten became the default in Spark 1.5
+project to make changes to Apache Spark's execution engine that focuses on substantially improving the efficiency of memory and CPU for Spark applications, 
+
+* Loading and writing JSON is supported directly in Spark SQL, and despite the lack of schema information in JSON, Spark SQL is able to infer a schema for us by sampling the records. Loading JSON data is more expensive than loading many data sources, since Spark needs to read some of the records to determine the schema information. 
+
+* Parquet:
+ ability to easily split across multiple files, compression, nested types
+
+* Query Optimizer:
+Catalyst is the Spark SQL query optimizer, which is used to take the query plan and transform it into an execution plan that Spark can run. 
+Spark is able to apply a number of optimizations on the logical plan and can also choose between multiple physical plans for the same logical plan using a cost-based model.
+
+* While RDDs lack the Catalyst optimizer and relational style queries, they are able to work with a wider variety of data types and provide more direct control over certain types of operations.Compared to RDDs, DataFrames benefit from the efficient storage format of Spark SQL, the Catalyst optimizer, and the ability to perform certain operations directly on the serialized data. One drawback to working with DataFrames is that they are not strongly typed at compile time, which can lead to errors with incorrect column access and other simple mistakes.
+
+# Shared Variables
+* Spark has two types of shared variables—broadcast variables and accumulators
+## Broadcast Variables
+* Broadcast variables give us a way to take a local value on the driver and distribute a read-only copy to each machine rather than shipping a new copy with each task.
+* Broadcast variables can be written in the driver program and read on the executors
+* Two common examples of using broadcast variables are
+  a) broadcasting a small table to join against and 
+  b) broadcasting a machine learning model to be able to run the predictions on our data.
+* broadcastVar = sc.broadcast([1, 2, 3])
+  broadcastVar.value
+
+## Accumulators
+* accumulators are written onto the executors and read on the driver
+* Accumulators can be unpredictable. In their current state, they are best used where potential multiple counting is the desired behavior.
+* Internally, beginning in Spark 2.0, Spark uses accumulators to keep track of task metrics.
+* They can be used to implement counters (as in MapReduce) or sums.
+* accum = sc.accumulator(0)
+  sc.parallelize([1, 2, 3, 4]).foreach(lambda x: accum.add(x))
+  accum.value
+* An accumulator is created from an initial value v by calling SparkContext.accumulator(v). Tasks running on a cluster can then add to it using the add method or the += operator. However, they cannot read its value. Only the driver program can read the accumulator’s value, using its value method.
+
+
+
+* To reuse data between Spark applications, use checkpointing with the same directory.
+
+# Persist
+* useDisk - If set, partitions that do not fit in memory will be written to disk.
+* useMemory - If set, the RDD will be stored in-memory or be directly written to disk.
+* useOfHeap - If set, the RDD will be stored outside of the Spark executor in an external system such as Tachyon.
+* deserialized - If set, the RDD will be stored as deserialized Java objects.
+* replication - Replication is an integer that controls the number of copies of the persisted data to be stored in the cluster.
+
+# Checkpointing 
+* writes the RDD to an external storage system such as HDFS or S3, and—in contrast to persisting—forgets the RDD’s lineage
+
+
+* Usually shuffle files remain in the local directory on the workers for the duration of an application. Thus if the driver program reuses an RDD that has already been shuffled, Spark may be able to avoid recomputing that RDD up to the point of shuffle by using the shuffle files on the mapper.
+
+
+
 
 
 
