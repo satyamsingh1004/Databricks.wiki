@@ -207,6 +207,9 @@ Spark is able to apply a number of optimizations on the logical plan and can als
 
 * Usually shuffle files remain in the local directory on the workers for the duration of an application. Thus if the driver program reuses an RDD that has already been shuffled, Spark may be able to avoid recomputing that RDD up to the point of shuffle by using the shuffle files on the mapper.
 
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/564ca5c1-ba46-4de6-9022-76d2868f76e8)
+
+
 
 
 
