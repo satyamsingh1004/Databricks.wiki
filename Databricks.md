@@ -108,5 +108,10 @@ typical machine learning jobs will often consume all available nodes, in which c
 
 *  By default, persist() stores an RDD as deserialized objects in memory, but the user can pass one of numerous storage options to the persist() function to control how the RDD is stored. 
 
+* Internally, Spark uses five main properties to represent an RDD. The three required properties are the list of partition objects that make up the RDD, a function for computing an iterator of each partition, and a list of dependencies on other RDDs. Optionally, RDDs also include a partitioner (for RDDs of rows of key/value pairs represented as Scala tuples) and a list of preferred locations (for the HDFS file).
+
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/ea2bb484-2eac-463d-b821-59892bbe733a)
+
+
 
 
