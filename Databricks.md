@@ -102,5 +102,11 @@ typical machine learning jobs will often consume all available nodes, in which c
 
 * Lazy evaluation allows Spark to combine operations that don’t require communication with the driver (called transformations with one-to-one dependencies) to avoid doing multiple passes through the data.
 
+* Spark is fault-tolerant, meaning Spark will not fail, lose data, or return inaccurate results in the event of a host machine or network failure. if a partition is lost, the RDD has enough information about its lineage to recompute it, and that computation can be parallelized to make recovery faster.
+
+* Spark’s performance advantage over MapReduce is greatest in use cases involving repeated computations.
+
+*  By default, persist() stores an RDD as deserialized objects in memory, but the user can pass one of numerous storage options to the persist() function to control how the RDD is stored. 
+
 
 
