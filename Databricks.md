@@ -100,5 +100,7 @@ typical machine learning jobs will often consume all available nodes, in which c
 
 * Actions trigger the scheduler, which builds a directed acyclic graph (called the DAG), based on the dependencies between RDD transformations.
 
+* Lazy evaluation allows Spark to combine operations that don’t require communication with the driver (called transformations with one-to-one dependencies) to avoid doing multiple passes through the data.
+
 
 
