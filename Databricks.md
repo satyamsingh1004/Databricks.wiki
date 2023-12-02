@@ -116,7 +116,13 @@ typical machine learning jobs will often consume all available nodes, in which c
 * wide dependencies between partitions
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/fad63002-dcf4-4625-a5e6-8d1f33d3ccab)
 
+* Jobs correspond to each action called on an RDD in a given application. Each application may contain many jobs that correspond to one RDD action. 
+Each job may contain several stages that correspond to each wide transformation.There is one task for each partition in the resulting RDD of that stage.
+
 * 
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/0b0f26be-d631-43f6-b2c4-90972e0c8862)
+
+
 
 
 
