@@ -110,7 +110,13 @@ typical machine learning jobs will often consume all available nodes, in which c
 
 * Internally, Spark uses five main properties to represent an RDD. The three required properties are the list of partition objects that make up the RDD, a function for computing an iterator of each partition, and a list of dependencies on other RDDs. Optionally, RDDs also include a partitioner (for RDDs of rows of key/value pairs represented as Scala tuples) and a list of preferred locations (for the HDFS file).
 
+* dependencies between partitions for narrow transformations
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/ea2bb484-2eac-463d-b821-59892bbe733a)
+
+* wide dependencies between partitions
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/fad63002-dcf4-4625-a5e6-8d1f33d3ccab)
+
+* 
 
 
 
