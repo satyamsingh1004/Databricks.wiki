@@ -118,9 +118,41 @@ typical machine learning jobs will often consume all available nodes, in which c
 
 * Jobs correspond to each action called on an RDD in a given application. Each application may contain many jobs that correspond to one RDD action. 
 Each job may contain several stages that correspond to each wide transformation.There is one task for each partition in the resulting RDD of that stage.
+Each Spark job corresponds to one action. wide transformations define the breakdown of jobs into stages. Each stage corresponds to a shuffle dependency created by a wide transformation in the Spark program.Several transformations with narrow dependencies can be grouped into one stage. Because the stage boundaries require communication with the driver, the stages associated with one job generally have to be executed in sequence rather than in parallel. 
 
 * 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/0b0f26be-d631-43f6-b2c4-90972e0c8862)
+
+* Spark’s high-level scheduling layer uses RDD dependencies to build a Directed Acyclic Graph (a DAG) of stages for each Spark job.
+
+* Tasks
+A stage consists of tasks. The task is the smallest unit in the execution hierarchy, and each can represent one local computation. All of the tasks in one stage execute the same code on a different piece of the data. One task cannot be executed on more than one executor. 
+The number of tasks per stage corresponds to the number of partitions in the output RDD of that stage.
+
+* Spark job is the set of RDD transformations needed to compute one final result. Each stage corresponds to a segment of work, which can be accomplished without involving the driver. In other words, one stage can be computed without moving data across the partitions. Within one stage, the tasks are the units of work done for each partition of the data.
+
+* Spark SQL schemas are eagerly evaluated, unlike the data underneath.
+
+* wide transformation - dropDuplicates()
+
+* <html>
+<body>
+<!--StartFragment-->
+Operation name | Cost
+-- | --
+unionAll | Low
+intersect | Expensive
+except | Expensive
+distinct | Expensive
+
+<!--EndFragment-->
+</body>
+</html>
+
+* Tungsten:
+Tungsten’s representation is substantially smaller than objects serialized using Java or even Kryo serializers and also the serialization times can be substantially faster than with native serialization.
+By avoiding the memory and GC overhead of regular Java objects, Tungsten is able to process larger datasets than the same handwritten aggregations. Tungsten became the default in Spark 1.5
+
 
 
 
