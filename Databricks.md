@@ -96,7 +96,9 @@ typical machine learning jobs will often consume all available nodes, in which c
 * For one-off ingestions, consider using the command COPY INTO instead. See [Get started using COPY INTO to load data](https://learn.microsoft.com/en-us/azure/databricks/ingestion/copy-into/).
 
 # Architecture
-DF -> unresolved logical plan -> resolved logical plan -> optimized logical plan -> physical plan
+* DF -> unresolved logical plan -> resolved logical plan -> optimized logical plan -> physical plan
+
+* Actions trigger the scheduler, which builds a directed acyclic graph (called the DAG), based on the dependencies between RDD transformations.
 
 
 
