@@ -11,6 +11,24 @@ def update_silver():
     
     query.awaitTermination()
 
+def write_twice(microBatchDF, batchId):
+    appId = "write_twice"
+    
+    microBatchDF.select("id", "name", F.current_timestamp().alias("processed_time")).write.option("txnVersion", batchId).option("txnAppId", appId).mode("append").saveAsTable("silver_name")
+    
+    microBatchDF.select("id", "value", F.current_timestamp().alias("processed_time")).write.option("txnVersion", batchId).option("txnAppId", appId).mode("append").saveAsTable("silver_value")
+
+
+def split_stream():
+    query = (spark.readStream.table("bronze")
+                 .writeStream
+                 .foreachBatch(write_twice)
+                 .option("checkpointLocation", f"{DA.paths.checkpoints}/split_stream")
+                 .trigger(availableNow=True)
+                 .start())
+    
+    query.awaitTermination()
+
 # Trigger
 * trigger-available-now is very similar to trigger-once but can run multiple batches until all available data is consumed instead of once big batch and is introduced in Spark 3.3.0 and Databricks Runtime 10.4 LTS
 
