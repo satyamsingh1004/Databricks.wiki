@@ -8,14 +8,11 @@ def update_silver():
                   .writeStream.option("checkpointLocation", f"{DA.paths.checkpoints}/silver")
                   .trigger(availableNow=True)
                   .table("silver"))
-    
     query.awaitTermination()
 
 def write_twice(microBatchDF, batchId):
     appId = "write_twice"
-    
     microBatchDF.select("id", "name", F.current_timestamp().alias("processed_time")).write.option("txnVersion", batchId).option("txnAppId", appId).mode("append").saveAsTable("silver_name")
-    
     microBatchDF.select("id", "value", F.current_timestamp().alias("processed_time")).write.option("txnVersion", batchId).option("txnAppId", appId).mode("append").saveAsTable("silver_value")
 
 
@@ -25,8 +22,7 @@ def split_stream():
                  .foreachBatch(write_twice)
                  .option("checkpointLocation", f"{DA.paths.checkpoints}/split_stream")
                  .trigger(availableNow=True)
-                 .start())
-    
+                 .start()) 
     query.awaitTermination()
 
 # Trigger
