@@ -27,6 +27,7 @@ def split_stream():
 
 # Trigger
 * trigger-available-now is very similar to trigger-once but can run multiple batches until all available data is consumed instead of once big batch and is introduced in Spark 3.3.0 and Databricks Runtime 10.4 LTS
+* If there are no trigger defined, stream will run in continuous execution mode, triggering every 500ms by default.
 
 # foreachBatch
 * The Databricks Runtime provides guarantees that these streaming Delta Lake writes will be idempotent, even when writing to multiple tables, IF you set the "txnVersion" and "txnAppId" options. This is especially useful when data for multiple tables might be contained within a single record.
