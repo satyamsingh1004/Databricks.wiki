@@ -31,3 +31,4 @@ def split_stream():
 # foreachBatch
 * The Databricks Runtime provides guarantees that these streaming Delta Lake writes will be idempotent, even when writing to multiple tables, IF you set the "txnVersion" and "txnAppId" options. This is especially useful when data for multiple tables might be contained within a single record.
 * There is some debate as to whether you should use foreachBatch to write to multiple tables or to simply use multiple streams. Generally multiple streams is the simpler and more efficient design because it allows streaming jobs writing to each table to run independently of each other. Whereas using foreachBatch to write to multiple tables has the advantage of keeping writes to the two tables in sync.
+* the two writes contained within the write_twice function are using Spark batch syntax. This will always be the case for writers called by foreachBatch.
