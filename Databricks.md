@@ -1,6 +1,7 @@
 # Dynamic Views
 * Dynamic views can be used to provide row- and column-level access control, in addition to data masking.
 * The owner of a view must have the ability to read the tables and views referenced in the view. A reader of a view does not need the ability to read the tables and views referenced in the view, unless they are using a cluster with Single User access mode.
+* To read from a view from a cluster with Single User access mode, you must have SELECT on all referenced tables and views. Dynamic views are not supported with Single User access mode.
 
 
 # Cluster Design and Sizing
