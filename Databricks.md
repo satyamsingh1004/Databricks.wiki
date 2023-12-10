@@ -1,3 +1,8 @@
+# Dynamic Views
+* Dynamic views can be used to provide row- and column-level access control, in addition to data masking.
+* The owner of a view must have the ability to read the tables and views referenced in the view. A reader of a view does not need the ability to read the tables and views referenced in the view, unless they are using a cluster with Single User access mode.
+
+
 # Cluster Design and Sizing
 * Photon will intelligently accelerate parts of a workload through a vectorized Spark engine with which customers see a 3x to 8x increase in performance. The massive increase in performance leads to quicker jobs and consequently lower total costs.
 *  Workloads with smaller amounts of data should only require lower memory instance types 
