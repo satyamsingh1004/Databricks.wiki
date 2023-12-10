@@ -5,6 +5,33 @@
 * current_user(): Returns the current user’s email address.
 * is_account_group_member(): Returns TRUE if the current user is a member of a specific account-level group. 
 
+## Column Masking
+CREATE VIEW sales_redacted AS
+SELECT
+  user_id,
+  CASE WHEN
+    is_account_group_member('auditors') THEN email
+    ELSE 'REDACTED'
+  END AS email,
+  country,
+  product,
+  total
+FROM sales_raw
+
+## Row Filtering
+CREATE VIEW sales_redacted AS
+ SELECT
+   user_id,
+   country,
+   product,
+   total
+ FROM sales_raw
+ WHERE
+   CASE
+     WHEN is_account_group_member('managers') THEN TRUE
+     ELSE total <= 1000000
+   END;
+
 
 # Cluster Design and Sizing
 * Photon will intelligently accelerate parts of a workload through a vectorized Spark engine with which customers see a 3x to 8x increase in performance. The massive increase in performance leads to quicker jobs and consequently lower total costs.
