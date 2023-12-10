@@ -18,6 +18,17 @@ SELECT
   total
 FROM sales_raw
 
+
+CREATE VIEW sales_redacted AS
+SELECT
+  user_id,
+  region,
+  CASE
+    WHEN is_account_group_member('auditors') THEN email
+    ELSE regexp_extract(email, '^.*@(.*)$', 1)
+  END
+  FROM sales_raw
+
 ## Row Filtering
 CREATE VIEW sales_redacted AS
  SELECT
