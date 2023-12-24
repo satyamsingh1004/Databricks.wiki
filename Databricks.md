@@ -50,12 +50,12 @@ CREATE VIEW sales_redacted AS
 * scaling vertically (using more powerful instance types) over scaling horizontally (adding more nodes) is recommended for complex workloads consisting of a lot of wide transformations requiring data shuffling.
 * Spot instances are spare VMs offered by the underlying cloud provider which are put up for bidding in a live marketplace. These instances can enable steep discounts, sometimes offering up to 90% reductions in instance compute costs. The trade off with spot instances is that they can be taken back by the underlying cloud provider at any time with a short notice period (2 minutes for AWS, 30 seconds for Azure and GCP).
 spot instances are best suited for development and staging environments.
-* Analyze past workloads
-  * Export Cluster metrics into delta table for a period of time. [Steps](https://github.com/howardwong-db/GangliaExport/blob/main/README.md)
-  * Analyze Cluster load (CPU/Memory/Driver) against Data volume/No of files
-  * Identify skew, spills
-  * T-Shirt size ETL to Small, Medium, Large load
-  * Provision clusters accordingly
+_**_*** Analyze past workloads**_**_
+  _*** Export Cluster metrics into delta table for a period of time. [Steps](https://github.com/howardwong-db/GangliaExport/blob/main/README.md)**_
+  _*** Analyze Cluster load (CPU/Memory/Driver) against Data volume/No of files**_
+  _*** Identify skew, spills**_
+  _*** T-Shirt size ETL to Small, Medium, Large load**_
+  _*** Provision clusters accordingly**_
 * Memory - D/E Series VM, Compute - F Series, Storage - F Series
 * Use Spot instances for Dev/Testing and Exploratory workspace
 * Cluster Policy to enforce VM, DBR, Scaling and other properties
