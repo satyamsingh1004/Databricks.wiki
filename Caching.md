@@ -10,7 +10,6 @@ The [Spark cache](https://spark.apache.org/docs/latest/sql-performance-tuning.ht
 
 <html>
 <body>
-<!--StartFragment-->
 Feature | disk cache | Apache Spark cache
 -- | -- | --
 Stored as | Local files on a worker node. | In-memory blocks, but it depends on storage level.
@@ -21,6 +20,5 @@ Force cache | CACHE SELECT command | .cache + any action to materialize the ca
 Availability | Can be enabled or disabled with configuration flags, enabled by default on certain node types. | Always available.
 Evicted | Automatically in LRU fashion or on any file change, manually when restarting a cluster. | Automatically in LRU fashion, manually with unpersist.
 
-<!--EndFragment-->
 </body>
 </html>
