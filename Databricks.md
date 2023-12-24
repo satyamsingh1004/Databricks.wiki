@@ -131,7 +131,14 @@ typical machine learning jobs will often consume all available nodes, in which c
 * Partition only if data bigger than 1 TB.
 * Use ZOrderBy instead to optimize file layout
 * ZOrderBy on predicate columns (join keys, where clause keys)
+
+***
+
 * Analyze power bi query pattern and alter curated layer Zorder by
+
+
+***
+
 
 # CI/CD for databricks
 * https://github.com/alexott/databricks-nutter-repos-demo
