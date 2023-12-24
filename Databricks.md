@@ -173,8 +173,14 @@ typical machine learning jobs will often consume all available nodes, in which c
 
 ## Other
 * There will only be one Metastore per cloud region
+
+***
+
 * Databricks recommends using Structured Streaming with trigger AvailableNow for incremental workloads that do not have low latency requirements.
 * For one-off ingestions, consider using the command COPY INTO instead. See [Get started using COPY INTO to load data](https://learn.microsoft.com/en-us/azure/databricks/ingestion/copy-into/).
+
+***
+
 
 # Architecture
 * DF -> unresolved logical plan -> resolved logical plan -> optimized logical plan -> physical plans ->(Cost based optimizer) optimal physical plan
