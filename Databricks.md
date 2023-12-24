@@ -142,8 +142,16 @@ typical machine learning jobs will often consume all available nodes, in which c
 
 # CI/CD for databricks
 * https://github.com/alexott/databricks-nutter-repos-demo
+
+
+***
+
 * Split code into testable chunks
    * Individual functions: DataFrame+Configuration in, DataFrame out
+
+
+***
+
 
 # PowerBI/DBSQL
 * Best Practices MS Article on PowerBI/DBSQL: [blog 1](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-your-bi-with-microsoft-power-bi-and-lakehouse-in-azure/ba-p/3810649), [blog 2](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-your-bi-with-microsoft-power-bi-and-lakehouse-in-azure/ba-p/3816771), [blog 3](https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/power-up-with-power-bi-and-lakehouse-in-azure-databricks-part-3/ba-p/3825010)
