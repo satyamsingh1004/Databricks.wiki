@@ -7,6 +7,7 @@ The recommended (and easiest) way to use disk caching is to choose a worker type
 The [Spark cache](https://spark.apache.org/docs/latest/sql-performance-tuning.html#caching-data-in-memory) (by using .persist() and .unpersist()) can store the result of any subquery data and data stored in formats other than Parquet (such as CSV, JSON, and ORC). However, if used at the wrong locations in a query, it might eat up all memory and can even slow down queries substantially. As a rule of thumb, avoid Spark caching unless you know exactly the impact.
 
 
+
 <html>
 <body>
 <!--StartFragment-->
