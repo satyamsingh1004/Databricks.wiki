@@ -7,3 +7,9 @@
   * Dynamically coalesces partitions (combine small partitions into reasonably sized partitions) after shuffle exchange. 
   * Dynamically handles skew in sort merge join and shuffle hash join by splitting (and replicating if needed) skewed tasks into roughly evenly sized tasks.
   * Dynamically detects and propagates empty relations.
+
+* AQE applies to all queries that are:
+  * Non-streaming
+  * Contain at least one exchange (usually when there’s a join, aggregate, or window), one sub-query, or both.
+
+* Not all AQE-applied queries are necessarily re-optimized. The re-optimization might or might not come up with a different query plan than the one statically compiled. 
