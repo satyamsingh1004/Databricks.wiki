@@ -3,6 +3,7 @@
 [Support for Azure confidential computing VM types is now GA](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2023/november#support-for-azure-confidential-computing-vm-types-is-now-ga)
 
 [Support for serverless SQL warehouses added for several Azure regions](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2023/november#support-for-serverless-sql-warehouses-added-for-several-azure-regions)
+
 [Automatic enablement of Unity Catalog for new workspaces](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2023/november#automatic-enablement-of-unity-catalog-for-new-workspaces)
 
 [Data Intelligence Platform](https://www.databricks.com/blog/what-is-a-data-intelligence-platform)
