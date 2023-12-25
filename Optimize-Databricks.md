@@ -293,6 +293,14 @@ Calibrating the join order in a multi-way join.
 It should be run alongside OPTIMIZE on a daily basis and is recommended on tables < 5TB. The only caveat is that analyze table is not incremental.
 
 
+# Cost Optimization
+* Auto stop and start of Azure VMs
+* Serverless SQL warehouse
+* Cluster Utilization
+* Spot instances
+* System Tables
+
+
 
 
 
