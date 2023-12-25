@@ -3,3 +3,10 @@
 * Memory required for each core = 4 * partition size
 * By default, Spark’s scheduler runs jobs in FIFO fashion. It can be configured to run on Fair scheduling mode.
 * Photon - Vectorized Spark Engine
+
+
+# Benchmarking
+* There are 3 common approaches to benchmarking
+  * The count () action
+  * The foreach () action with a do-nothing lambda
+  * A noop ( or no operation) write
