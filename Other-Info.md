@@ -10,3 +10,9 @@
   * The count () action
   * The foreach () action with a do-nothing lambda
   * A noop ( or no operation) write
+
+
+
+# Bucketing
+* The data is aggregated into N buckets and optionally sorted
+
