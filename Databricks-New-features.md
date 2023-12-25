@@ -1,4 +1,4 @@
-[Azure Confidential Computing](https://www.databricks.com/blog/announcing-general-availability-azure-databricks-support-azure-confidential-computing-acc?utm_source=twitter&utm_medium=organic-social)
+[Databricks Runtime 14.2 is GA](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2023/november#databricks-runtime-142-is-ga)
 
 [Data Intelligence Platform](https://www.databricks.com/blog/what-is-a-data-intelligence-platform)
 * It understands the semantics of the enterprise data
