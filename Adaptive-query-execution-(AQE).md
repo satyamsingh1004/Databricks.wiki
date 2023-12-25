@@ -1,3 +1,5 @@
+* https://learn.microsoft.com/en-us/azure/databricks/optimizations/aqe 
+
 * Adaptive query execution (AQE) is query (runtime) re-optimization that occurs during query execution. (optimization based on runtime statistics)
 * Each shuffle and broadcast stage contains data statistics.
 * Spark query plan is based on compile time statistics. AQE is based on runtime statistics of shuffle and broadcast stages.
