@@ -1,5 +1,7 @@
 [Databricks Runtime 14.2 is GA](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2023/november#databricks-runtime-142-is-ga)
 
+[Support for Azure confidential computing VM types is now GA](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2023/november#support-for-azure-confidential-computing-vm-types-is-now-ga)
+
 [Data Intelligence Platform](https://www.databricks.com/blog/what-is-a-data-intelligence-platform)
 * It understands the semantics of the enterprise data
 * Natural language access
