@@ -57,6 +57,7 @@
 * In most cases Spark chooses sort-merge join (SMJ) when it can’t broadcast tables.Sort-merge joins are the most expensive ones. 
 * set spark.sql.join.preferSortMergeJoin = false
 * Setting the preferSortMergeJoin config option to false for each job is not necessary.
+* Databricks [Photon](https://docs.databricks.com/runtime/photon.html) engine also replaces sort-merge join with shuffle hash join to boost the query performance.
 
 # Leverage cost-based optimizer (CBO)
 * The CBO is enabled by default.
