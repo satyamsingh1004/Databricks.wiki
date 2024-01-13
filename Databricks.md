@@ -2,7 +2,7 @@
 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/09323495-3403-432c-b976-a98e6973d780)
 
-# Arhitecture
+# Architecture
 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f4ddd1d4-1839-490c-a2bb-8329a7524f46)
 
