@@ -8,6 +8,8 @@
 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/3b4915ec-4419-4002-b072-9124c9b40290)
 
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/7735ebbf-f76c-45da-bac7-aac38c3a2950)
+
 # Dynamic Views
 * Dynamic views can be used to provide row- and column-level access control, in addition to data masking.
 * The owner of a view must have the ability to read the tables and views referenced in the view. A reader of a view does not need the ability to read the tables and views referenced in the view, unless they are using a cluster with Single User access mode.
