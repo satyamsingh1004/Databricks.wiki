@@ -4,7 +4,7 @@
 
 # Architecture
 
-![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f4ddd1d4-1839-490c-a2bb-8329a7524f46)
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/e30c94d4-94dc-4dbc-9834-9f1d9281e4a8)
 
 
 # Dynamic Views
