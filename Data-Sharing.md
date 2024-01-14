@@ -16,6 +16,7 @@
 * Token based, Delta Sharing
 
 # Delta Sharing
+* File based sharing
 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/d3cf0955-a61e-43e6-88f5-599386384850)
 
