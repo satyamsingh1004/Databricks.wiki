@@ -12,8 +12,7 @@
 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/1cfb74d2-1cca-4a69-be05-a5ebd0ee0537)
 
-![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f6ea6424-f087-49c9-8874-747dbef87305)
-
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/8f07ab07-a4a9-485f-94eb-97e45adce54b)
 
 
 # Dynamic Views
