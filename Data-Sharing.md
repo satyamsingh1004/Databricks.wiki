@@ -1,3 +1,5 @@
+- Can we use Dynamic Views for D2D & D2O sharing ?
+
 # D2D sharing
 
 ## Same Region, Across Catalog
