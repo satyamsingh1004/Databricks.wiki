@@ -12,6 +12,9 @@
 
 ![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/1cfb74d2-1cca-4a69-be05-a5ebd0ee0537)
 
+![image](https://github.com/satyamsingh1004/Databricks/assets/18613788/f6ea6424-f087-49c9-8874-747dbef87305)
+
+
 
 # Dynamic Views
 * Dynamic views can be used to provide row- and column-level access control, in addition to data masking.
