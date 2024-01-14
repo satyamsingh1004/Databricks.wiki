@@ -14,6 +14,7 @@
 
 
 # D2O sharing
+* D2O recepients can consume share with any arbitrary tool that supports Delta Sharing. Even Excel.
 
 ## Non databricks User
 * Token based, Delta Sharing
