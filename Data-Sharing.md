@@ -7,6 +7,7 @@
 
 ## Different Region, Across Catalog
 * Delta Sharing
+* This will add to cost & performance
 
 ## Different Account
 * Delta Sharing
