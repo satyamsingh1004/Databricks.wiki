@@ -1,3 +1,11 @@
+* share live data across platforms, clouds and regions with strong security and governance.
+* two common architectural patterns where Delta Sharing has played a pivotal role-
+  * Intra-Enterprise Cross-Regional Data Sharing
+    * Live Sharing Vs Local replication to manage egrees cost and performance
+    * Local replication: To enhance performance and better manage egress cost, some data should be replicated to create a local copy of the data especially when the recipient's region has a significant number of users who frequently access these tables.
+  * Data Aggregator (Hub and Spoke) Model
+
+
 - Can we use Dynamic Views for D2D & D2O sharing ?
 
 # D2D sharing
