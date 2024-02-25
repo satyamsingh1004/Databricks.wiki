@@ -1,3 +1,23 @@
+# Data Sharing Scenarios
+## Provider and Recipient uses the same UC metastore (same region)
+Permission based access control
+
+## Provider and Recipient uses metastores in different regions
+Delta Sharing - Databricks to Databricks
+
+## Recipient does not use Databricks
+Delta Sharing - 3rd Party Recipient
+?? Sharing whole catalog Schemas and Tables (Views and Volumes are not supported in this case)
+* A token can be downloaded (only once) from a link provided with the sharing and it can be used with a Delta Sharing library to read the data. (Works also in non Databricks environments)
+* Compute resources are only used at the recipient’s side 
+
+## Provider does not use Databricks
+Query Federation
+
+
+
+
+
 Ref 
 * https://www.databricks.com/blog/architecting-global-data-collaboration-delta-sharing?utm_source=bambu&utm_medium=social&utm_campaign=advocacy&blaid=5512011
 *
